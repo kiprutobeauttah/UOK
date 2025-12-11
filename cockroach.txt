@@ -1,0 +1,116 @@
+################## COCKROACHDB SETUP GUIDE ##################
+
+## 1. Starting CockroachDB Node
+cockroach start-single-node --insecure --listen-addr=localhost:26257 --http-addr=localhost:8080 --store=cockroach-data
+
+## 2. Starting CockroachDB SQL Shell
+cockroach sql --insecure --host=localhost:26257
+
+## 3. Web UI Access
+# Open browser: http://localhost:8080
+# Username: root (no password needed in insecure mode)
+
+################## CAMPUS MANAGEMENT SYSTEM ##################
+
+## 4. Initialize Database (First Time Setup)
+# In SQL shell, run:
+CREATE DATABASE IF NOT EXISTS campus;
+USE campus;
+
+## 5. Run Database Schema
+# From project root:
+cockroach sql --insecure --host=localhost:26257 --database=campus < server/db/schema.sql
+
+## 6. Seed Sample Data
+# Run individual seed files:
+cockroach sql --insecure --host=localhost:26257 --database=campus < server/db/seed-units.sql
+cockroach sql --insecure --host=localhost:26257 --database=campus < server/db/seed-books.sql
+cockroach sql --insecure --host=localhost:26257 --database=campus < server/db/seed-news.sql
+cockroach sql --insecure --host=localhost:26257 --database=campus < server/db/insert-sample-announcements.sql
+
+## 7. Start Backend Server
+cd server
+npm install
+npm start
+# Server runs on: http://localhost:3001
+
+## 8. Start Frontend Development Server
+# From project root:
+npm install
+npm run dev
+# Frontend runs on: http://localhost:5174
+
+################## USEFUL COMMANDS ##################
+
+## Database Operations
+# Show all databases
+SHOW DATABASES;
+
+# Use campus database
+USE campus;
+
+# Show all tables
+SHOW TABLES;
+
+# Check table structure
+DESCRIBE announcements;
+
+# View data
+SELECT * FROM announcements LIMIT 5;
+SELECT * FROM students LIMIT 5;
+SELECT * FROM units LIMIT 5;
+
+## Backup & Restore
+# Create backup
+cockroach dump campus --insecure --host=localhost:26257 > campus_backup.sql
+
+# Restore from backup
+cockroach sql --insecure --host=localhost:26257 < campus_backup.sql
+
+################## TROUBLESHOOTING ##################
+
+## Check if CockroachDB is running
+# Windows:
+netstat -ano | findstr :26257
+
+# If port is in use, find and kill process:
+taskkill /PID <process_id> /F
+
+## Reset Database (if needed)
+# Stop CockroachDB, then delete data directory:
+rmdir /s cockroach-data
+# Then restart CockroachDB and re-run setup
+
+## Connection Issues
+# Verify connection string in server/.env:
+DATABASE_URL=postgresql://root@localhost:26257/campus?sslmode=disable
+
+################## DEVELOPMENT WORKFLOW ##################
+
+## Daily Startup Sequence:
+# 1. Start CockroachDB (if not running)
+cockroach start-single-node --insecure --listen-addr=localhost:26257 --http-addr=localhost:8080 --store=cockroach-data
+
+# 2. Start Backend (new terminal)
+cd server && npm start
+
+# 3. Start Frontend (new terminal)
+npm run dev
+
+# 4. Access Application:
+# Frontend: http://localhost:5174
+# Backend API: http://localhost:3001
+# Database UI: http://localhost:8080
+
+################## OTHER SERVICES ##################
+
+## PHP Development Server (if needed)
+php -S localhost:8000
+
+
+################## PORTS REFERENCE ##################
+# CockroachDB: 26257
+# CockroachDB Web UI: 8080
+# Backend API: 3001
+# Frontend Dev: 5174
+
