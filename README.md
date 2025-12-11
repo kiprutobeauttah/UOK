@@ -2,6 +2,9 @@
 
 ## Project Overview
 
+
+![Landingpage](Screen-captures/landing-page-UOK.png)
+
 A comprehensive web-based campus management system designed to digitize university operations and provide integrated services for students, staff, and administrators. The system implements modern web technologies with a distributed database architecture to ensure scalability and reliability.
 
 ## System Functionality
@@ -244,6 +247,7 @@ The application follows a modular architecture with clear separation between fro
 - **ESLint** - Code linting and formatting
 - **Git** - Version control
 - **npm** - Package management
+- **Vscode**-Programming IDE
 
 ## Installation and Setup
 
@@ -256,7 +260,7 @@ The application follows a modular architecture with clear separation between fro
 
 ```bash
 # Clone repository
-git clone <repository-url>
+git clone https://github.com/kiprutobeauttah/UOK.git
 cd manage-campus
 
 # Install frontend dependencies
@@ -360,6 +364,3 @@ This system demonstrates:
 - **Library** - Book catalog and borrowing records
 - **Announcements** - News and system notifications
 
-## License
-
-MIT License - Open source educational project
